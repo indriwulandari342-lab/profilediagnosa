@@ -1,0 +1,446 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Klinik Utama Diagnosa</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo atas.png">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+
+  <!-- Google Fonts (pakai Nunito 400 & 700 supaya bold jalan) -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+  <style>
+    .font-didot {
+    font-family: 'Didot', serif;
+  }
+    body {
+      font-family: 'Nunito', sans-serif;
+    }
+    .font-poppins 
+    { font-family: 'Poppins', sans-serif; }
+  </style>
+  <style>
+    .check-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px; /* full bulat */
+    width: 20px;
+    height: 20px;
+    margin-right: 0.5rem;
+    position: relative;
+  }
+
+  /* Ceklis putih */
+  .check-circle::before {
+    content: "✔";
+    color: #fff; /* ceklis selalu putih */
+    font-size: 12px;
+    font-weight: bold;
+    position: absolute;
+  }
+    /* Promo Spesial - gaya Latin */
+    .promo-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;       /* agak besar biar anggun */
+      font-weight: 400;      /* font ini udah tebal alami */
+      background: linear-gradient(to right, #16a34a, #86efac);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Medical Check Up Jantung - bold, outline putih */
+     .title-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      color: #16a34a; /* hijau utama */
+      -webkit-text-stroke: 2px #ffffff; /* outline putih */
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.25); /* biar lebih tegas */
+    }
+  </style>
+</head>
+
+<body class="bg-green-100 text-gray-900">
+
+  <!-- Tombol WhatsApp -->
+  <a href="https://wa.me/6282130471300?text=Halo saya ingin mendaftar" 
+     target="_blank"
+     class="fixed bottom-4 right-4 bg-green-600 text-white p-4 rounded-full shadow-lg hover:bg-green-700 transition transform hover:scale-110 z-50">
+    <i class="fab fa-whatsapp text-3xl"></i>
+  </a>
+
+  <!-- Header / Navbar -->
+  <header class="shadow-md sticky top-0 bg-green-200 z-50">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-4 py-3">
+      
+      <!-- Logo -->
+      <a class="flex items-center space-x-3 flex-shrink-0" href="#">
+        <img alt="Medicare logo" class="w-80 md:w-100 h-auto" src="navbar-removebg.png"/>
+      </a>
+
+      <!-- Desktop Navbar -->
+      <nav>
+        <ul class="hidden md:flex space-x-8 text-green-900 relative font-bold">
+          <li><a class="hover:text-green-700 transition" href="index.html">Home</a></li>
+          <li><a class="hover:text-green-700 transition" href="Layanankami.html">Tentang Kami</a></li>
+          <li><a class="hover:text-green-700 transition" href="promo.html">Promo</a></li>
+          <!-- Dropdown -->
+    <li class="relative">
+  <button id="btn-pelayanan" 
+    class="flex items-center space-x-1 hover:text-green-700 transition focus:outline-none">
+    <span>Pelayanan</span>
+    <i class="fas fa-chevron-down text-sm transition-transform duration-300"></i>
+  </button>
+
+  <!-- Submenu kecil -->
+  <ul id="submenu-pelayanan"
+    class="absolute left-0 top-full mt-2 w-44 bg-green-200 border border-green-400 rounded-md shadow-lg opacity-0 invisible transition-all duration-300 z-[1000]">
+    
+    <li><a class="block px-3 py-2 hover:bg-green-300 text-green-900 font-semibold text-sm" href="radiologi.html">Radiologi</a></li>
+    <li><a class="block px-3 py-2 hover:bg-green-300 text-green-900 font-semibold text-sm" href="radiologi.html#ekg">Electrocardiography [EKG]</a></li>
+    <li><a class="block px-3 py-2 hover:bg-green-300 text-green-900 font-semibold text-sm" href="radiologi.html#usg">Ultrasonography [USG]</a></li>
+    <li><a class="block px-3 py-2 hover:bg-green-300 text-green-900 font-semibold text-sm" href="radiologi.html#audio">Audiometri</a></li>
+    <li><a class="block px-3 py-2 hover:bg-green-300 text-green-900 font-semibold text-sm" href="radiologi.html#spiro">Spirometri</a></li>
+    <li><a class="block px-3 py-2 hover:bg-green-300 text-green-900 font-semibold text-sm" href="radiologi.html#mcu">Medical Check Up [MCU]</a></li>
+    <li><a class="block px-3 py-2 hover:bg-green-300 text-green-900 font-semibold text-sm" href="radiologi.html#lab">Laboratorium Patalogi Klinik</a></li>
+    <li><a class="block px-3 py-2 hover:bg-green-300 text-green-900 font-semibold text-sm" href="radiologi.html#treadmill">Treadmill</a></li>
+  </ul>
+</li>
+<script>
+  const btn = document.getElementById("btn-pelayanan");
+  const submenu = document.getElementById("submenu-pelayanan");
+  const chevron = btn.querySelector("i");
+
+  btn.addEventListener("click", () => {
+    submenu.classList.toggle("opacity-0");
+    submenu.classList.toggle("invisible");
+
+    // Rotasi panah biar interaktif
+    chevron.classList.toggle("rotate-180");
+  });
+
+  // Biar klik di luar submenu nutup otomatis
+  document.addEventListener("click", (e) => {
+    if (!btn.contains(e.target) && !submenu.contains(e.target)) {
+      submenu.classList.add("opacity-0", "invisible");
+      chevron.classList.remove("rotate-180");
+    }
+  });
+</script>
+
+          
+          <li><a class="hover:text-green-700 transition" href="review.php">Review</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Button -->
+      <div class="md:hidden flex items-center">
+        <button aria-label="Toggle menu" class="text-green-900 focus:outline-none" id="menu-btn">
+          <i class="fas fa-bars fa-2x"></i> 
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="hidden bg-green-200 shadow-md" id="mobile-menu">
+      <ul class="flex flex-col space-y-2 px-4 py-4 font-bold text-green-900">
+        <li><a class="block hover:text-green-700 transition" href="index.html">Home</a></li>
+        <li><a class="block hover:text-green-700 transition" href="Layanankami.html">Tentang Kami</a></li>
+       <li><a class="block hover:text-green-700 transition" href="promo.html">Promo</a></li>
+        <li>
+          <button aria-haspopup="true" aria-expanded="false" id="mobile-services-btn" 
+            class="w-full flex justify-between items-center px-2 py-2 font-bold hover:text-green-700 focus:outline-none">
+            <span>Pelayanan</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <ul aria-label="submenu" 
+              class="hidden flex-col pl-6 mt-1 space-y-1 text-green-900 font-bold" 
+              id="mobile-services-menu">
+            <li><a class="block hover:text-green-700 transition" href="radiologi.html">Radiologi</a></li>
+            <li><a class="block hover:text-green-700 transition" href="radiologi.html#ekg">Electrocardiography [EKG]</a></li>
+            <li><a class="block hover:text-green-700 transition" href="radiologi.html#usg">Ultrasonography [USG]</a></li>
+            <li><a class="block hover:text-green-700 transition" href="radiologi.html#audio">Audiometri</a></li>
+            <li><a class="block hover:text-green-700 transition" href="radiologi.html#spiro">Spirometri</a></li>
+            <li><a class="block hover:text-green-700 transition" href="radiologi.html#mcu">Medical Check Up [MCU]</a></li>
+            <li><a class="block hover:text-green-700 transition" href="radiologi.html#lab">Laboratorium Patalogi Klinik</a></li>
+            <li><a class="block hover:text-green-700 transition" href="radiologi.html#treadmill">Treadmill</a></li>
+          </ul>
+        </li>
+        <li><a class="block hover:text-green-700 transition" href="hubungikami.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+<section class="py-16 bg-white">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+    
+    <!-- Kiri: Form Review -->
+    <div class="p-6 bg-green-50 rounded-lg shadow">
+      <h2 class="text-2xl font-bold text-green-700 mb-4">Tulis Review Anda</h2>
+      <form action="simpanreview.php" method="POST" class="space-y-4">
+        
+        <!-- Input Nama -->
+        <input type="text" name="nama" placeholder="Nama Anda" required
+               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400">
+
+        <!-- Input Pesan -->
+        <textarea name="pesan" rows="4" placeholder="Tulis review di sini..." required
+                  class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400"></textarea>
+
+        <!-- Input Rating Bintang -->
+        <div class="flex items-center space-x-2">
+          <label class="text-green-700 font-semibold">Rating:</label>
+          <div class="flex space-x-1 text-2xl cursor-pointer" id="starRating">
+            <i class="fas fa-star text-gray-300" data-value="1"></i>
+            <i class="fas fa-star text-gray-300" data-value="2"></i>
+            <i class="fas fa-star text-gray-300" data-value="3"></i>
+            <i class="fas fa-star text-gray-300" data-value="4"></i>
+            <i class="fas fa-star text-gray-300" data-value="5"></i>
+          </div>
+        </div>
+        <input type="hidden" name="rating" id="ratingInput" value="0">
+
+        <!-- Tombol Submit -->
+        <button type="submit" 
+                class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition">
+          Kirim Review
+        </button>
+      </form>
+    </div>
+
+    <!-- Kanan: Review Terbaru -->
+    <div class="p-6 bg-gray-50 rounded-lg shadow">
+      <h2 class="text-2xl font-bold text-green-700 mb-4">Review Pengunjung</h2>
+      <div class="space-y-4 max-h-[500px] overflow-y-auto">
+        <?php
+          $koneksi = new mysqli("localhost", "root", "", "klinik_db");
+          $result = $koneksi->query("SELECT * FROM reviews ORDER BY tanggal DESC");
+          while($row = $result->fetch_assoc()) {
+        ?>
+        <div class="p-4 bg-white rounded-lg shadow">
+          <h3 class="font-bold text-green-800"><?= $row['nama']; ?></h3>
+          <!-- tampilkan rating bintang -->
+          <p class="text-yellow-500">
+            <?php for($i=1;$i<=5;$i++){ 
+              echo $i <= $row['rating'] ? "★" : "☆"; 
+            } ?>
+          </p>
+          <p class="text-gray-700"><?= $row['pesan']; ?></p>
+          <span class="text-sm text-gray-500"><?= $row['tanggal']; ?></span>
+        </div>
+        <?php } ?>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Script Rating Bintang -->
+<script>
+  const stars = document.querySelectorAll("#starRating i");
+  const ratingInput = document.getElementById("ratingInput");
+
+  stars.forEach(star => {
+    star.addEventListener("click", () => {
+      const value = star.getAttribute("data-value");
+      ratingInput.value = value;
+
+      stars.forEach(s => {
+        if (s.getAttribute("data-value") <= value) {
+          s.classList.add("text-yellow-400");
+          s.classList.remove("text-gray-300");
+        } else {
+          s.classList.remove("text-yellow-400");
+          s.classList.add("text-gray-300");
+        }
+      });
+    });
+  });
+</script>
+
+
+  <!-- Script menu dropdown -->
+  <script>
+    constmenuBtn = document.getElementById("menu-btn");
+    constmobileMenu = document.getElementById("mobile-menu");
+    constmobileServicesBtn = document.getElementById("mobile-services-btn");
+    constmobileServicesMenu = document.getElementById("mobile-services-menu");
+
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    mobileServicesBtn.addEventListener("click", () => {
+      mobileServicesMenu.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>
+
+  <!-- Footer -->
+<footer class="bg-green-800 text-white py-10">
+  <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 px-6">
+
+    <!-- Logo + Deskripsi -->
+    <div class="flex flex-col items-start space-y-4">
+      <img src="icon tanpa bag.png" 
+           alt="Logo Klinik" 
+           class="w-32 md:w-40 lg:w-44 h-auto object-contain">
+      <p class="text-sm text-gray-200 leading-relaxed">
+        Klinik Utama Diagnosa Pilihan Tepat Kesehatan Anda.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h2 class="text-xl font-bold mb-4">Quick Links</h2>
+      <ul class="space-y-2">
+        <li><a href="index.html" class="hover:text-yellow-400 transition">Home</a></li>
+        <li><a href="Layanankami.html" class="hover:text-yellow-400 transition">Tentang Kami</a></li>
+        <li><a href="radiologi.html" class="hover:text-yellow-400 transition">Layanan Kami</a></li>
+        <li><a href="promo.html" class="hover:text-yellow-400 transition">Promo</a></li>
+        <li><a href="hubungikami.html" class="hover:text-yellow-400 transition">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Kontak -->
+    <div>
+      <h2 class="text-xl font-bold mb-4">Kontak</h2>
+      <ul class="space-y-2 text-sm">
+        <li><i class="fas fa-map-marker-alt mr-2"></i>Jl. Raya Bar. Karangampel, Karangampel Kidul, Kec. Karangampel, Kabupaten Indramayu, Jawa Barat 45283</li>
+        <li><i class="fas fa-phone mr-2"></i>+62 821-3047-1300</li>
+        <li><i class="fas fa-envelope mr-2"></i>diagnosa_care@yahoo.com</li>
+      </ul>
+    </div>
+
+    <!-- Sosial Media -->
+    <div>
+      <h2 class="text-xl font-bold mb-4">Follow Us</h2>
+      <div class="flex space-x-4">
+        <a href="https://instagram.com/klinikutamadiagnosa/" target="_blank" class="hover:text-yellow-400 transition">
+          <i class="fab fa-instagram text-2xl"></i>
+        </a>
+        <a href="https://wa.me/6282130471300" target="_blank" class="hover:text-yellow-400 transition">
+          <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+      </div>
+    </div>
+
+
+  </div>
+
+  <!-- Copyright -->
+  <div class="text-center text-sm mt-10 border-t border-green-700 pt-4">
+    © 2025 Klinik Utama Diagnosa | All Rights Reserved
+  </div>
+</footer>
+
+   </div>
+  </footer>
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Mobile services dropdown toggle
+    const mobileServicesBtn = document.getElementById('mobile-services-btn');
+    const mobileServicesMenu = document.getElementById('mobile-services-menu');
+    mobileServicesBtn.addEventListener('click', () => {
+      const expanded = mobileServicesBtn.getAttribute('aria-expanded') === 'true';
+      mobileServicesBtn.setAttribute('aria-expanded', !expanded);
+      mobileServicesMenu.classList.toggle('hidden');
+    });
+
+    // Desktop services dropdown toggle with animation
+    const servicesBtn = document.getElementById('services-btn');
+    const servicesMenu = servicesBtn.nextElementSibling;
+
+    function openDropdown() {
+      servicesMenu.classList.remove('opacity-0', 'invisible', 'scale-95');
+      servicesMenu.classList.add('opacity-100', 'visible', 'scale-100');
+      servicesBtn.setAttribute('aria-expanded', 'true');
+    }
+    function closeDropdown() {
+      servicesMenu.classList.add('opacity-0', 'invisible', 'scale-95');
+      servicesMenu.classList.remove('opacity-100', 'visible', 'scale-100');
+      servicesBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    servicesBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (servicesBtn.getAttribute('aria-expanded') === 'true') {
+        closeDropdown();
+      } else {
+        openDropdown();
+      }
+    });
+
+    // Close desktop dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!servicesBtn.contains(e.target) && !servicesMenu.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    // Close mobile menu and dropdown on window resize if desktop
+    window.addEventListener('resize', () => {
+      if(window.innerWidth >= 768){
+        mobileMenu.classList.add('hidden');
+        mobileServicesMenu.classList.add('hidden');
+        mobileServicesBtn.setAttribute('aria-expanded', 'false');
+        closeDropdown();
+      }
+    });
+
+    // Hero image slideshow
+    const heroImages = [
+      {
+        src: "bagian depan 2.jpg",
+        alt: "A friendly doctor consulting with a patient in a modern clinic room with medical equipment"
+      },
+      {
+        src: "bagian depan.jpg",
+        alt: "Doctor using modern technology and digital tablet in a futuristic medical environment"
+      },
+      {
+        src: "bagian depan 3.jpg",
+        alt: "A friendly doctor consulting with a patient in a modern clinic room with medical equipment"
+      }
+    ];
+
+    let currentHeroIndex = 0;
+    const heroImageElement = document.getElementById('hero-image');
+
+    function changeHeroImage() {
+      currentHeroIndex = (currentHeroIndex + 1) % heroImages.length;
+      // Fade out
+      heroImageElement.style.opacity = 0;
+      setTimeout(() => {
+        heroImageElement.src = heroImages[currentHeroIndex].src;
+        heroImageElement.alt = heroImages[currentHeroIndex].alt;
+        // Fade in
+        heroImageElement.style.opacity = 1;
+      }, 500);
+    }
+
+    setInterval(changeHeroImage, 5000);
+  </script>
+ </body>
+</html>
+
+
+
+
